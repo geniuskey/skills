@@ -29,6 +29,13 @@ python scripts/irasutoya.py labels                              # all labels: ko
 4. Claude artifacts / Claude Design block external image hosts via CSP: use the downloaded files (upload them as artifact assets) instead of hotlinking.
 5. Posts with `imgCount > 1` have variations; only the first image is fetched. Link the `post` URL if the user wants the others.
 
+## Usage limits
+
+The service is free and runs on a limited budget. Per IP: 30 API requests per minute and 1000 per day (resets at 00:00 KST). Each `search` costs 2 requests and each `get` costs 1; image downloads themselves are not counted.
+
+- Search only as much as the document needs. Do not loop over large keyword lists or bulk-crawl the catalog.
+- On exit code 2 (`rate limited (429)`), do not retry in a loop. For the per-minute limit, wait about a minute once; for the daily limit, stop and tell the user to try again tomorrow, then continue the task without new illustrations.
+
 ## Rules
 
 - Always include a credit line such as "イラスト: いらすとや" near the images or in the document footer, and mention the terms: https://www.irasutoya.com/p/terms.html

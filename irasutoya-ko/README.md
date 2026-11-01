@@ -59,6 +59,10 @@ python scripts/irasutoya.py labels
 | `get <n>...` | Downloads PNGs from the official Blogger CDN. `--size` 800 (default), 320, or 0 (original). |
 | `labels` | Lists all labels in Korean, Japanese, and English. |
 
+## Usage limits
+
+The API is rate limited per IP: 30 requests per minute and 1000 per day (resets at 00:00 KST). Each `search` uses 2 requests and each `get` uses 1. When a limit is hit, the script exits with code 2 and prints the reason and `Retry-After` seconds.
+
 ## Terms of use
 
 Illustrations belong to いらすとや. Follow the [official terms](https://www.irasutoya.com/p/terms.html):

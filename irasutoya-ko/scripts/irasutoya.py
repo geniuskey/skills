@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -112,7 +113,17 @@ def main():
     a = p.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
-    a.fn(a, meta())
+    try:
+        a.fn(a, meta())
+    except urllib.error.HTTPError as e:
+        if e.code != 429:
+            raise
+        try:
+            msg = json.loads(e.read())["message"]
+        except Exception:
+            msg = "Rate limit exceeded."
+        print(f"rate limited (429): {msg} Retry-After: {e.headers.get('Retry-After', '?')}s", file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":
