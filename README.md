@@ -7,6 +7,7 @@ Claude Code skills collection.
 | Skill | Description |
 |-------|-------------|
 | [aladin-openapi](./aladin-openapi/) | Aladin Open API integration guide — book search, used book seller scraping, search fallback strategies |
+| [irasutoya-ko](./irasutoya-ko/) | Find and download いらすとや illustrations with Korean, English, or Japanese natural-language queries |
 
 ## Install
 
@@ -17,7 +18,7 @@ git clone https://github.com/geniuskey/skills.git
 cd skills
 ```
 
-아래에서 사용하는 도구에 맞는 섹션을 따라 설치하세요.
+아래에서 사용하는 도구에 맞는 섹션을 따라 설치하세요. 예시는 `aladin-openapi` 기준이며, 다른 스킬은 폴더 전체를 같은 위치에 복사하면 됩니다 (예: `cp -r irasutoya-ko ~/.claude/skills/`).
 
 ---
 
