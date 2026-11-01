@@ -6,6 +6,18 @@ It uses [irasutoya.euiyun.com](https://irasutoya.euiyun.com), an unofficial sema
 
 ## Install
 
+```bash
+npx skills add geniuskey/skills --skill irasutoya-ko
+```
+
+It asks which agents to install to and whether to install for the current project or globally. To skip the prompts:
+
+```bash
+npx skills add geniuskey/skills --skill irasutoya-ko --agent claude-code -g -y
+```
+
+### Manual install
+
 Copy the whole `irasutoya-ko/` folder into your agent's skills directory.
 
 ```bash
