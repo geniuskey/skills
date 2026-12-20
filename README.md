@@ -2,7 +2,7 @@
 
 Claude Code skills collection.
 
-소개 페이지: https://geniuskey.github.io/skills/
+소개 페이지: https://pages.euiyun.com/skills/
 
 ## Skills
 
